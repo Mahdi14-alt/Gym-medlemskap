@@ -1,0 +1,38 @@
+
+# Reflektion - GymDB
+
+## 1. Säkerhet
+
+I mitt projekt använder jag Foreign Keys för att koppla ihop tabellerna. Det gör att informationen hänger ihop på rätt sätt. Till exempel måste en betalning tillhöra ett medlemskap som finns i databasen.
+
+I min Python-kod använder jag parameteriserade frågor med %s. Det skyddar databasen mot SQL injection. Det betyder att användarens text inte kan köras som SQL-kod.
+
+Man ska också vara försiktig med vem som får använda databasen. Alla användare ska inte ha tillgång till allt. Därför är det bättre att använda ett eget konto med begränsade rättigheter istället för root.
+
+## 2. Designval
+
+Jag valde att använda sex tabeller för att hålla informationen organiserad.
+
+Members sparar information om medlemmarna.
+
+Plans sparar information om medlemsplanernas priser och längd.
+
+Memberships kopplar ihop medlemmarna med deras medlemsplaner.
+
+Payments sparar information om betalningar.
+
+Classes sparar information om träningspassen.
+
+Bookings sparar information om vilka träningspass medlemmarna bokar.
+
+Jag använder olika datatyper beroende på vilken information som ska sparas. Till exempel använder jag VARCHAR för text, INT för nummer, DATE för datum och DECIMAL för priser.
+
+## 3. Normalisering
+
+Jag har delat upp informationen i flera tabeller för att undvika att samma information sparas flera gånger.
+
+Till exempel sparas medlemmarnas information i Members och medlemsplanerna i Plans. Tabellen Memberships kopplar ihop dem.
+
+Bookings kopplar ihop medlemmarna med träningspassen.
+
+Det gör databasen mer organiserad och enklare att ändra och underhålla.
