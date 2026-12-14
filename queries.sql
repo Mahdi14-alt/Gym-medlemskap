@@ -29,6 +29,12 @@ ORDER BY full_name ASC
 LIMIT 3 OFFSET 0;
 
 
+
+
+SELECT * FROM Payments;
+
+
+
 SELECT
     Members.full_name,
     Memberships.start_date,
@@ -72,5 +78,6 @@ JOIN Plans
 ON Memberships.plan_id = Plans.plan_id;
 
 SELECT * FROM MemberDetails;
+
 
 

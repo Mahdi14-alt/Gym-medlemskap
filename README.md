@@ -1,5 +1,5 @@
 
-# Gym-medlemskap
+
 
 
 # Gym Membership System
@@ -50,3 +50,14 @@ Den innehåller följande tabeller:
 
 python3 app/main.py
 
+## Programmets meny
+
+Programmet har följande meny:
+
+1. Lägg till medlemskap
+2. Ta bort medlemskap
+3. Sök medlemskap
+4. Visa alla medlemskap
+5. Visa statistik
+6. Boka träningspass
+7. Avsluta
